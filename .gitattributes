@@ -1,0 +1,7 @@
+# Keep LF line endings in the repo and working tree (the code runs on Linux in Docker and on Cloudways)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary

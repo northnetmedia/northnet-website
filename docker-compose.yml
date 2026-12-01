@@ -1,0 +1,49 @@
+# Local development stack for the Northnet website.
+# Mirrors production (Cloudways: PHP 8.4, MySQL, Nginx).
+#   docker compose up -d --build
+#   Site:  http://localhost:8080
+#   Admin: http://localhost:8080/admin
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+
+  php:
+    build: ./docker/php
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: local
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: northnet
+      MYSQL_USER: northnet
+      MYSQL_PASSWORD: northnet
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "33060:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:
