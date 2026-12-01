@@ -1,61 +1,57 @@
-<?php /** @var array $site @var array $testimonials */ ?>
-<section class="page-hero">
-  <div class="container hero-split">
+<?php /** @var array $site @var array $testimonials */
+$teamPhoto = $site['team_photo'] ?? null; // e.g. ['src' => 'assets/img/team.jpg', 'alt' => '...'] once a real photo exists
+?>
+<section class="page-hero compact">
+  <div class="container <?= $teamPhoto ? 'hero-split' : 'narrow' ?>">
     <div>
       <p class="eyebrow">About Northnet</p>
-      <h1>Decades of trust. A broader role for what comes next.</h1>
-      <p class="lead">Since 1998, Northnet Media has helped organizations use technology to grow — through websites, digital marketing, hosting and custom development. Today, as Northnet, we help organizations modernize how they attract customers, operate internally, serve clients and adopt emerging technology.</p>
+      <h1>A Brockville web team that grew into a broader role</h1>
+      <p class="lead">Northnet Media has built websites for Ontario organizations since 1998. We still do, and today we also help clients plan and build connected marketing, workflow automation and AI tools.</p>
     </div>
-    <div class="photo-placeholder tall" role="img" aria-label="Photo coming soon: the Northnet team in a strategy session">
-      <span>Team photo coming soon</span>
-    </div>
+    <?php if ($teamPhoto): ?>
+      <img class="hero-photo" src="/<?= e($teamPhoto['src']) ?>" alt="<?= e($teamPhoto['alt']) ?>" width="800" height="600">
+    <?php endif ?>
   </div>
 </section>
 
-<section class="section" aria-labelledby="story-title">
+<section class="section first" aria-labelledby="story-title">
   <div class="container story-grid">
     <div>
-      <p class="eyebrow">Our story</p>
-      <h2 id="story-title">From your web team to your modernization partner</h2>
+      <h2 id="story-title">How the work changed</h2>
     </div>
     <div class="prose">
-      <p>For more than two decades, Ontario businesses, municipalities, associations and tourism organizations have relied on Northnet for websites they can trust and a team that answers the phone. Some of our client relationships are now more than 15 years old.</p>
-      <p>Along the way, our work kept growing beyond the website. Clients asked us how to follow up on leads, how to report on what was working, how to connect their systems — and, more recently, what AI means for their organization. We realized that the most valuable thing we offer isn't a deliverable. It's helping leaders understand what needs to improve, what should happen first, and how to get it done.</p>
-      <p>That's why we now lead with strategy and stay for the long term. Websites, SEO, marketing, automation, custom development and AI are still core to what we do — they're simply the tools we use to create measurable business outcomes.</p>
-      <p><strong>We are not in the website business, the SEO business or the AI business. We are in the business improvement business.</strong></p>
+      <p>Northnet Media started in Brockville in 1998, designing and building websites for local businesses. Over the next two decades that grew into hosting, maintenance, custom WordPress development, SEO and digital marketing, for municipalities, associations, tourism businesses, clinics, trades and professional firms. Several of those clients have now worked with us for more than 15 years.</p>
+      <p>As websites became more connected to the rest of a business, clients started asking different questions: how to follow up on enquiries faster, how to report on what was working, how to link the website to their other systems, and more recently what AI could do for their staff. Answering them meant looking at how the organization worked, not just at the website.</p>
+      <p>So we now offer that review as work in its own right, through discovery and roadmaps, alongside the building and support we have always done. We present ourselves as Northnet; Northnet Media remains our legal name.</p>
     </div>
   </div>
 </section>
 
-<section class="section values" aria-labelledby="values-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">What we believe</p>
-      <h2 id="values-title">Technology should create real business outcomes, not additional complexity.</h2>
+<section class="section soft-band" aria-labelledby="work-title">
+  <div class="container story-grid">
+    <div>
+      <h2 id="work-title">How we work</h2>
     </div>
-    <div class="principle-grid">
-      <div><h3>Practical over hype</h3><p>We recommend what will genuinely help — and say so when something isn't worth it yet.</p></div>
-      <div><h3>Plain language</h3><p>Clear explanations, training and documentation so your team feels confident, not dependent.</p></div>
-      <div><h3>Partnership over transactions</h3><p>We measure success by long-term results and relationships, not by tasks completed.</p></div>
-      <div><h3>Keep learning</h3><p>We adopt new tools in our own business first, so our advice comes from experience.</p></div>
-    </div>
+    <ul class="plain-points">
+      <li><strong>We say when something isn’t worth doing yet.</strong> A recommendation to wait is a valid outcome of a review.</li>
+      <li><strong>We explain things in plain language.</strong> Training, documentation and short how-to videos are part of handover.</li>
+      <li><strong>We stay after launch.</strong> Hosting, maintenance and support have been part of our work for most of our history.</li>
+      <li><strong>We use the tools ourselves first.</strong> AI and automation tools we recommend are ones we have tried in our own work.</li>
+    </ul>
   </div>
 </section>
 
 <section class="section team-section" id="team" aria-labelledby="team-title">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">Our team</p>
-      <h2 id="team-title">The people behind Northnet</h2>
-      <p>A local, multidisciplinary team spanning strategy, design, development, SEO, marketing and operations.</p>
+      <h2 id="team-title">The team</h2>
+      <p>Strategy, design, development, SEO, marketing and operations, working remotely and in person depending on the engagement.</p>
     </div>
     <div class="team-grid">
       <?php foreach ($site['team'] as $m): ?>
-        <article class="team-card">
+        <article class="team-card<?= $m['photo'] ? ' has-photo' : '' ?>">
           <?php if ($m['photo']): ?>
             <img src="/<?= e($m['photo']) ?>" alt="<?= e($m['name']) ?>" width="400" height="400" loading="lazy">
-          <?php else: ?>
-            <div class="avatar" aria-hidden="true"><?= e(mb_substr($m['name'], 0, 1)) ?></div>
           <?php endif ?>
           <h3><?= e($m['name']) ?></h3>
           <p class="role"><?= e($m['role']) ?></p>
@@ -66,38 +62,33 @@
   </div>
 </section>
 
+<?php if ($testimonials): ?>
 <section class="section proof" aria-labelledby="about-proof-title">
   <div class="container">
-    <h2 id="about-proof-title" class="visually-hidden">Northnet by the numbers</h2>
-    <dl class="stats">
-      <?php foreach ($site['proof'] as $p): ?>
-        <div class="stat"><dt><?= e($p['label']) ?></dt><dd><?= e($p['value']) ?></dd></div>
-      <?php endforeach ?>
-    </dl>
-    <div class="testimonial-grid">
-      <?php foreach (array_slice($testimonials, 0, 3) as $t) partial('testimonial', ['t' => $t]) ?>
+    <h2 id="about-proof-title">Long-standing clients</h2>
+    <div class="testimonial-grid two">
+      <?php foreach ($testimonials as $t) partial('testimonial', ['t' => $t]) ?>
     </div>
   </div>
 </section>
+<?php endif ?>
 
 <section class="section" aria-labelledby="where-title">
   <div class="container story-grid">
     <div>
-      <p class="eyebrow">Where we work</p>
-      <h2 id="where-title">Rooted in Brockville. Working across Ontario.</h2>
+      <h2 id="where-title">Where we work</h2>
     </div>
     <div class="prose">
-      <p>We're proud of our Eastern Ontario roots and our long-standing relationships with local businesses and municipalities. Today we help organizations across Ontario modernize — with the capability to support growth-minded teams across Canada.</p>
-      <p>Client websites are hosted in a Canadian data centre, and our team works remotely and in person, depending on what each engagement needs.</p>
+      <p>We are based in Brockville and work with organizations across Ontario. We can also support teams elsewhere in Canada.</p>
+      <p>Client websites are hosted in a Canadian data centre.</p>
     </div>
   </div>
 </section>
 
-<section class="section careers" id="careers" aria-labelledby="careers-title">
-  <div class="container narrow center">
-    <p class="eyebrow">Careers</p>
-    <h2 id="careers-title">Want to help organizations move forward?</h2>
-    <p>We're always interested in hearing from curious, practical people in strategy, design, development, marketing and AI. Send a short note and your résumé to <a href="mailto:<?= e(config('company.email')) ?>?subject=Careers%20at%20Northnet"><?= e(config('company.email')) ?></a>.</p>
+<section class="section careers soft-band" id="careers" aria-labelledby="careers-title">
+  <div class="container narrow">
+    <h2 id="careers-title">Careers</h2>
+    <p>We’re interested in hearing from people in strategy, design, development, marketing and AI. Send a short note and your résumé to <a href="mailto:<?= e(config('company.email')) ?>?subject=Careers%20at%20Northnet"><?= e(config('company.email')) ?></a>.</p>
   </div>
 </section>
 

@@ -16,7 +16,7 @@
         $opening = mb_substr(trim(html_entity_decode(strip_tags((string) $post['body']), ENT_QUOTES | ENT_HTML5, 'UTF-8')), 0, 400);
         $showLead = $post['excerpt'] && !str_contains($opening, mb_substr(rtrim((string) $post['excerpt'], '…'), 0, 60));
       ?>
-      <?php if ($showLead): ?><p class="lead"><?= e($post['excerpt']) ?></p><?php endif ?>
+      <?php if ($showLead): ?><p class="lead"><?= e(post_summary($post, 60)) ?></p><?php endif ?>
       <p class="byline">By <?= e($post['author'] ?: 'The Northnet Team') ?></p>
     </div>
   </header>
@@ -34,7 +34,7 @@
 
     <aside class="article-cta" aria-labelledby="article-cta-title">
       <h2 id="article-cta-title">Want help applying this to your organization?</h2>
-      <p>A short conversation with a Northnet modernization expert can help you see what matters most and where to focus next.</p>
+      <p>Tell us what you’re working on. We’ll follow up to arrange a conversation and suggest a sensible first step.</p>
       <a class="btn btn-primary" href="/contact"><?= e(config('company.primary_cta')) ?></a>
     </aside>
   </div>
@@ -51,10 +51,3 @@
   </div>
 </section>
 <?php endif ?>
-
-<section class="section newsletter-band" aria-labelledby="nl-title">
-  <div class="container narrow center">
-    <h2 id="nl-title">Get new insights by email</h2>
-    <?php partial('newsletter-form') ?>
-  </div>
-</section>

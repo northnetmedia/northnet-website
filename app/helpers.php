@@ -94,6 +94,14 @@ function excerpt(?string $html, int $words = 30): string
     return count($parts) > $words ? implode(' ', array_slice($parts, 0, $words)) . '…' : $text;
 }
 
+/** Card summary for a post: an editorial override (app/data/excerpts.php) if one exists, else the excerpt or body. */
+function post_summary(array $post, int $words = 24): string
+{
+    static $overrides = null;
+    $overrides ??= require APP_PATH . '/data/excerpts.php';
+    return $overrides[$post['slug']] ?? excerpt($post['excerpt'] ?: $post['body'], $words);
+}
+
 function reading_time(?string $html): int
 {
     return max(1, (int) round(str_word_count(strip_tags((string) $html)) / 225));

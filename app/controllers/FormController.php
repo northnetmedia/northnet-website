@@ -9,7 +9,8 @@ final class FormController
         'websites'  => 'Websites & digital growth',
         'ai'        => 'AI, automation & productivity',
         'support'   => 'Ongoing optimization & support',
-        'unsure'    => 'Not sure yet — help me figure it out',
+        'assessment' => 'AI Business Assessment',
+        'unsure'    => 'Not sure yet',
     ];
     public const TIMELINES  = ['asap' => 'As soon as possible', '3mo' => 'Within 3 months', '3-6mo' => 'In 3–6 months', '6mo+' => '6+ months', 'exploring' => 'Just exploring'];
     public const INVESTMENT = ['under-5k' => 'Under $5,000', '5-15k' => '$5,000–$15,000', '15-50k' => '$15,000–$50,000', '50k+' => '$50,000+', 'unsure' => 'Not sure yet'];
@@ -25,7 +26,7 @@ final class FormController
         return view('pages/contact', [
             'page' => [
                 'title' => 'Speak With a Modernization Expert | Northnet',
-                'description' => 'Tell us about your goals and challenges. A Northnet modernization expert will help you understand what matters most and where to focus next. Call 613-342-1697 or send us a message.',
+                'description' => 'Tell Northnet briefly what you would like to improve and we will follow up to arrange a conversation. Or call 613-342-1697.',
                 'canonical' => '/contact',
                 'schema' => [
                     Schema::breadcrumbs([['Contact', '/contact']]),
@@ -195,11 +196,11 @@ final class FormController
         $phone = config('company.phone');
         $html = '<div style="font-family:Arial,sans-serif;color:#172B50;max-width:600px;line-height:1.6">'
             . "<p>Hi $first,</p>"
-            . '<p>Thank you for reaching out to Northnet. We\'ve received your message and a member of our team will be in touch within one business day.</p>'
+            . '<p>Thank you for reaching out to Northnet. We\'ve received your message and a member of our team will be in touch to arrange a conversation.</p>'
             . '<p>In the meantime, if anything is urgent you can reach us at <a href="tel:+16133421697">' . e($phone) . '</a>.</p>'
             . '<p>Talk soon,<br>The Northnet team</p>'
             . '<p style="font-size:12px;color:#5b6475;border-top:1px solid #e5e7eb;padding-top:12px">Northnet Media · Brockville, Ontario · <a href="' . e(url('/')) . '">northnetmedia.com</a></p></div>';
-        $text = "Hi " . explode(' ', $d['name'])[0] . ",\n\nThank you for reaching out to Northnet. We've received your message and a member of our team will be in touch within one business day.\n\nIf anything is urgent you can reach us at $phone.\n\nTalk soon,\nThe Northnet team\n\nNorthnet Media · Brockville, Ontario · northnetmedia.com\n";
+        $text = "Hi " . explode(' ', $d['name'])[0] . ",\n\nThank you for reaching out to Northnet. We've received your message and a member of our team will be in touch to arrange a conversation.\n\nIf anything is urgent you can reach us at $phone.\n\nTalk soon,\nThe Northnet team\n\nNorthnet Media · Brockville, Ontario · northnetmedia.com\n";
         Mailer::send([$d['email']], 'We received your message — Northnet', $html, $text, config('company.email'));
     }
 }

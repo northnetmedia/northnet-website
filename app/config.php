@@ -10,7 +10,7 @@ return [
         'url'   => rtrim($env('APP_URL', 'https://northnetmedia.com'), '/'),
         'key'   => $env('APP_KEY', ''),
         'debug' => $bool($env('APP_DEBUG', 'false')),
-        'asset_version' => '20261201d', // bump after CSS/JS changes to bust browser caches
+        'asset_version' => '20261201qa4', // bump after CSS/JS changes to bust browser caches
     ],
     'db' => [
         'host' => $env('DB_HOST', 'localhost'),

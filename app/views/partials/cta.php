@@ -1,6 +1,6 @@
 <?php
-$title = $title ?? 'Not sure what needs to change first? That\'s where we start.';
-$text = $text ?? 'Speak with a Northnet modernization expert about your goals, challenges and opportunities. We\'ll help you understand what matters most and where to focus next.';
+$title = $title ?? 'Tell us what you’d like to improve.';
+$text = $text ?? 'Send a short description of the situation. We’ll follow up to arrange a conversation, and suggest whether discovery, an assessment or a defined project makes sense.';
 ?>
 <section class="cta-band" aria-labelledby="cta-title">
   <div class="container cta-inner">

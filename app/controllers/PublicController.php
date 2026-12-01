@@ -12,7 +12,29 @@ final class PublicController
     public static function services(): array
     {
         static $services = null;
-        return $services ??= require APP_PATH . '/data/services.php';
+        if ($services === null) {
+            $services = require APP_PATH . '/data/services.php';
+            // Flat offer list for structured data and llms.txt
+            foreach ($services as &$s) {
+                $s['offers'] = array_merge(...array_column($s['offer_groups'], 'offers'));
+            }
+            unset($s);
+        }
+        return $services;
+    }
+
+    /** Published testimonials from the named organizations, in the order given. */
+    private static function testimonialsFrom(array $orgs): array
+    {
+        if (!$orgs) {
+            return [];
+        }
+        $rows = DB::all(
+            "SELECT * FROM testimonials WHERE status = 'published' AND organization IN (" . implode(',', array_fill(0, count($orgs), '?')) . ')',
+            array_values($orgs)
+        );
+        usort($rows, fn($a, $b) => array_search($a['organization'], $orgs) <=> array_search($b['organization'], $orgs));
+        return $rows;
     }
 
     private static function testimonials(bool $featuredOnly = false, int $limit = 50): array
@@ -40,25 +62,21 @@ final class PublicController
 
     public static function home(): string
     {
-        $faqs = [
-            ['q' => 'What does Northnet do?', 'a' => 'Northnet is a business modernization partner. We help Ontario organizations improve how they attract customers, operate internally, serve clients and adopt practical technology — through strategy, websites, digital marketing, automation, AI and long-term support.'],
-            ['q' => 'Is Northnet the same company as Northnet Media?', 'a' => 'Yes. Northnet Media has helped organizations online since 1998. Northnet is how we present ourselves today, reflecting a broader role that goes beyond websites and marketing.'],
-            ['q' => 'Where is Northnet located and who do you work with?', 'a' => 'We are based in Brockville, Ontario, and work with growth-minded organizations across Ontario, with the capability to support teams across Canada.'],
-            ['q' => 'How do we get started?', 'a' => 'Start with a conversation. Tell us about your goals and challenges, and a Northnet modernization expert will help you understand what matters most and where to focus next.'],
-        ];
+        // Genuine client quotes chosen for what they actually describe:
+        // a long municipal relationship (hero), website + SEO work, and repeat websites + support.
+        $quotes = self::testimonialsFrom(['City of Brockville', 'Hucks Marine & Resort', '1000 Islands RV Centre, Happy Green Acres Campground, Canada Camping Club']);
+        $heroQuote = ($quotes[0]['organization'] ?? '') === 'City of Brockville' ? array_shift($quotes) : null;
         return view('pages/home', [
             'page' => [
                 'title' => 'Northnet | Business Modernization Partner for Ontario Organizations',
-                'description' => 'Northnet helps Ontario organizations modernize with smarter websites, systems, automation and AI. Strategy, implementation and long-term support since 1998.',
+                'description' => 'Northnet helps Ontario organizations decide where their website, marketing and internal systems need work, then builds and supports the websites, workflows and AI tools to fix them. Since 1998.',
                 'canonical' => '/',
-                'schema' => [Schema::faq($faqs)],
                 'body_class' => 'page-home',
             ],
             'site' => self::site(),
             'services' => self::services(),
-            'testimonials' => self::testimonials(true, 6),
-            'posts' => self::latestPosts(3),
-            'faqs' => $faqs,
+            'heroQuote' => $heroQuote,
+            'quotes' => $quotes,
         ]);
     }
 
@@ -80,19 +98,19 @@ final class PublicController
     public static function process(): string
     {
         $faqs = [
-            ['q' => 'Do we have to start with an assessment?', 'a' => 'For organizations with several connected needs, we strongly recommend it — it\'s the fastest way to avoid spending money on the wrong things. If you already know exactly what you need, such as a defined website project or support plan, we can scope that directly.'],
-            ['q' => 'How involved does our team need to be?', 'a' => 'Leadership participation in discovery is important; nobody understands your organization better than you. During implementation we ask for a single decision-maker, timely feedback and access to the information we need — we handle the rest.'],
-            ['q' => 'How do you measure success?', 'a' => 'We agree on success measures during planning — such as enquiry quality, time saved, response times or ease of management — and review them after implementation.'],
+            ['q' => 'Do we have to go through every stage?', 'a' => 'No. If several needs are competing for budget, starting with discovery helps you avoid paying for the wrong project first. If you already know what you need, such as a website redesign or a support plan, we scope it directly.'],
+            ['q' => 'How involved does our team need to be?', 'a' => 'Discovery needs time from leadership and the people who do the work day to day. During a project we ask for one decision-maker, feedback within agreed timeframes and access to the information and systems involved.'],
+            ['q' => 'How do you measure results?', 'a' => 'During planning we agree a few measures that fit the work, such as enquiry volume and quality, hours spent on a task, response times or how easily staff can update the site, and review them after launch.'],
         ];
         return view('pages/process', [
             'page' => [
                 'title' => 'Our Process: Assess, Prioritize, Plan, Implement, Optimize | Northnet',
-                'description' => 'Northnet\'s five-step modernization process helps organizations understand where they are, decide what matters most, build a practical roadmap, implement high-value work and keep improving.',
+                'description' => 'Northnet\'s five-stage process: assess the current situation, prioritize, plan a phased roadmap, implement projects and review results. Each stage is scoped and agreed separately.',
                 'canonical' => '/our-process',
                 'schema' => [Schema::breadcrumbs([['Our Process', '/our-process']]), Schema::faq($faqs), [
                     '@type' => 'HowTo',
                     'name' => 'The Northnet modernization process',
-                    'description' => 'A practical five-step process for meaningful digital improvement.',
+                    'description' => 'Assess, prioritize, plan, implement and optimize. Each stage is scoped and agreed separately.',
                     'step' => array_map(fn($s, $i) => [
                         '@type' => 'HowToStep', 'position' => $i + 1, 'name' => $s['step'], 'text' => $s['text'],
                     ], self::site()['process'], array_keys(self::site()['process'])),
@@ -127,7 +145,8 @@ final class PublicController
             'site' => self::site(),
             'services' => self::services(),
             'posts' => self::latestPosts(3, $s['topics']),
-            'testimonial' => DB::one("SELECT * FROM testimonials WHERE status='published' AND featured=1 ORDER BY RAND() LIMIT 1"),
+            // Only a quote that speaks to this kind of work; none on pages it would not support.
+            'testimonial' => $s['testimonial'] ? (self::testimonialsFrom([$s['testimonial']['org']])[0] ?? null) : null,
         ]);
     }
 
@@ -137,7 +156,7 @@ final class PublicController
         return view('pages/about', [
             'page' => [
                 'title' => 'About Northnet | Trusted Digital Partner Since 1998',
-                'description' => 'Since 1998, Northnet (formerly presented as Northnet Media) has helped Ontario organizations with websites, marketing, hosting and custom development. Today we help them modernize with confidence.',
+                'description' => 'Northnet Media has built websites for Ontario organizations since 1998. Today Northnet also plans and builds connected marketing, workflow automation and AI tools.',
                 'canonical' => '/about',
                 'schema' => [
                     Schema::breadcrumbs([['About', '/about']]),
@@ -150,7 +169,7 @@ final class PublicController
                 'breadcrumbs' => [['About', '/about']],
             ],
             'site' => $site,
-            'testimonials' => self::testimonials(false, 6),
+            'testimonials' => self::testimonialsFrom(['Silva Scapes Inc.', 'Lavallee Health Centre']),
         ]);
     }
 
@@ -159,8 +178,8 @@ final class PublicController
         $cases = DB::all("SELECT * FROM case_studies WHERE status = 'published' ORDER BY sort_order, id");
         return view('pages/work', [
             'page' => [
-                'title' => 'Our Work & Client Results | Northnet',
-                'description' => 'See how Northnet helps Ontario businesses, municipalities, associations and tourism organizations improve credibility, visibility, operations and customer experience.',
+                'title' => 'Our Work & Client Testimonials | Northnet',
+                'description' => 'Municipalities, associations, tourism businesses, clinics, trades and professional firms describe working with Northnet on websites, hosting, SEO and marketing.',
                 'canonical' => '/work',
                 'schema' => [Schema::breadcrumbs([['Work', '/work']])],
                 'breadcrumbs' => [['Work', '/work']],

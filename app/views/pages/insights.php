@@ -4,8 +4,8 @@ $qs = fn(array $extra) => '/insights?' . http_build_query(array_filter(['topic' 
 <section class="page-hero">
   <div class="container narrow">
     <p class="eyebrow">Insights</p>
-    <h1><?= $topic ? e(topic_label($topic)) : 'Practical thinking for business leaders' ?></h1>
-    <p class="lead">Plain-language ideas on modernization, AI adoption, automation, websites, search and digital growth — written for people running organizations, not technologists.</p>
+    <h1><?= $topic ? e(topic_label($topic)) : 'Insights' ?></h1>
+    <p class="lead">Articles from the Northnet team on websites, search, marketing, automation and AI, written for people who run organizations.</p>
   </div>
 </section>
 
@@ -31,6 +31,7 @@ $qs = fn(array $extra) => '/insights?' . http_build_query(array_filter(['topic' 
     <?php if ($q !== ''): ?><p class="results-note"><?= $total ?> result<?= $total === 1 ? '' : 's' ?> for “<?= e($q) ?>”. <a href="<?= e($topic ? '/insights?topic=' . $topic : '/insights') ?>">Clear search</a></p><?php endif ?>
 
     <?php if ($posts): ?>
+      <h2 class="visually-hidden">Articles</h2>
       <div class="post-grid">
         <?php foreach ($posts as $post) partial('post-card', ['post' => $post]) ?>
       </div>
@@ -45,13 +46,7 @@ $qs = fn(array $extra) => '/insights?' . http_build_query(array_filter(['topic' 
         <?php if ($pageNum < $pages): ?><a href="<?= e($qs(['page' => $pageNum + 1])) ?>" rel="next">Older →</a><?php endif ?>
       </nav>
     <?php endif ?>
-  </div>
-</section>
 
-<section class="section newsletter-band" aria-labelledby="nl-title">
-  <div class="container narrow center">
-    <h2 id="nl-title">Get new insights by email</h2>
-    <p>Occasional, practical and never spammy.</p>
-    <?php partial('newsletter-form') ?>
+    <p class="note newsletter-pointer">Want new articles by email? <a href="#newsletter">Subscribe in the footer</a>.</p>
   </div>
 </section>

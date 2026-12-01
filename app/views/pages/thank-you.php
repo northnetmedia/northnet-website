@@ -2,7 +2,7 @@
   <div class="container narrow center">
     <span class="success-mark" aria-hidden="true"><?= icon('check', 36) ?></span>
     <h1>Thank you — we've received your message.</h1>
-    <p class="lead">A member of the Northnet team will be in touch within one business day. If anything is urgent, call us at <a href="<?= e(phone_link()) ?>"><?= e(config('company.phone')) ?></a>.</p>
+    <p class="lead">A member of the Northnet team will be in touch to arrange a conversation. If you’d rather talk sooner, call us at <a href="<?= e(phone_link()) ?>"><?= e(config('company.phone')) ?></a>.</p>
     <p><a class="btn btn-secondary" href="/our-process">See how our process works</a></p>
   </div>
 </section>

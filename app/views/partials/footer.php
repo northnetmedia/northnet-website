@@ -4,7 +4,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <img src="/assets/img/logo-light.png" alt="Northnet" width="170" height="37" loading="lazy">
-        <p>A business modernization partner helping Ontario organizations grow, adapt and work smarter through strategy, websites, automation, AI and digital technology.</p>
+        <p>Planning, websites, marketing, automation, AI and support for Ontario organizations. Building websites since 1998.</p>
         <address>
           <a href="<?= e(phone_link()) ?>"><?= e($c['phone']) ?></a><br>
           <a href="mailto:<?= e($c['email']) ?>"><?= e($c['email']) ?></a><br>
@@ -39,7 +39,7 @@
 
       <div class="footer-newsletter" id="newsletter">
         <h2>Northnet Insights</h2>
-        <p>Practical ideas on modernization, AI and digital growth. Occasional, useful, never spammy.</p>
+        <p>New articles on websites, search, marketing and AI, sent occasionally.</p>
         <?php partial('newsletter-form') ?>
       </div>
     </div>
