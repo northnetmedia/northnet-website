@@ -50,8 +50,8 @@ final class SeoController
         $site = PublicController::site();
 
         $out = "# Northnet\n\n";
-        $out .= "> Northnet (Northnet Media) is a business modernization partner based in Brockville, Ontario, Canada. Since 1998 it has helped organizations across Ontario — and Canada — grow, adapt and work smarter through strategy, websites, digital marketing, automation, AI and long-term support.\n\n";
-        $out .= "Northnet is not positioned as a web design or AI vendor; websites, SEO, marketing, automation, custom software and AI are tools it uses to create measurable business outcomes. Engagements follow a five-step process: Assess, Prioritize, Plan, Implement, Optimize. Northnet does not publish pricing; scope and investment are discussed after an initial conversation.\n\n";
+        $out .= "> Northnet (legal name Northnet Media) is a business modernization partner based in Brockville, Ontario, Canada. It has built websites for Ontario organizations since 1998, and helps them decide where their website, marketing and internal systems need work, then builds and supports the websites, integrations, automated workflows and AI tools to fix them.\n\n";
+        $out .= "Organizations with several connected needs can start with a paid discovery engagement (current-state summary, priorities, initial recommendations); a detailed roadmap and any implementation are scoped separately. Organizations with a defined need, such as a website or support plan, can go straight to scoping. Larger engagements follow five stages: Assess, Prioritize, Plan, Implement, Optimize. Northnet does not publish pricing.\n\n";
         $out .= "- Contact: {$c['email']}, {$c['phone']}\n- Location: {$c['city']}, Ontario, Canada (serves Ontario and Canada)\n- Ideal clients: small and mid-sized businesses, associations and member organizations, tourism and hospitality, professional service firms, manufacturers, construction and trades, municipalities and community organizations\n\n";
 
         $out .= "## Services\n\n";
@@ -61,15 +61,15 @@ final class SeoController
         $out .= "\n## Company\n\n";
         $out .= '- [How We Help](' . url('/how-we-help') . "): Overview of solution categories and where organizations fit\n";
         $out .= '- [Our Process](' . url('/our-process') . "): " . implode(' → ', array_column($site['process'], 'step')) . "\n";
-        $out .= '- [About Northnet](' . url('/about') . "): History since 1998, values and team\n";
-        $out .= '- [Work](' . url('/work') . "): Client case studies and testimonials\n";
+        $out .= '- [About Northnet](' . url('/about') . "): History since 1998, how we work and the team\n";
+        $out .= '- [Work](' . url('/work') . "): Client testimonials and sectors served\n";
         $out .= '- [Contact](' . url('/contact') . "): Speak with a modernization expert\n";
 
         $posts = DB::all("SELECT slug, title, excerpt, body FROM posts WHERE status='published' AND published_at <= NOW() ORDER BY published_at DESC LIMIT 40");
         if ($posts) {
             $out .= "\n## Insights\n\n";
             foreach ($posts as $p) {
-                $out .= "- [{$p['title']}](" . url('/insights/' . $p['slug']) . '): ' . excerpt($p['excerpt'] ?: $p['body'], 25) . "\n";
+                $out .= "- [{$p['title']}](" . url('/insights/' . $p['slug']) . '): ' . post_summary($p, 25) . "\n";
             }
         }
         $out .= "\n## Optional\n\n- [Sitemap](" . url('/sitemap.xml') . ")\n- [Insights RSS feed](" . url('/insights/feed.xml') . ")\n- [Privacy Policy](" . url('/privacy') . ")\n";

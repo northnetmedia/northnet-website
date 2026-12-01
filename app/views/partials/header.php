@@ -33,6 +33,7 @@
           <?php endif ?>
         <?php endforeach ?>
       </ul>
+      <a class="nav-utility<?= is_active('/support') ? ' is-active' : '' ?>" href="/support"<?= is_active('/support') ? ' aria-current="page"' : '' ?>>Client support</a>
       <a class="btn btn-primary nav-cta" href="/contact"><?= e(config('company.primary_cta')) ?></a>
     </nav>
   </div>
